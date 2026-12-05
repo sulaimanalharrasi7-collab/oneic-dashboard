@@ -11730,33 +11730,33 @@ export default function Dashboard() {
             <div style={{fontSize:10,color:"#374151"}}>{lang==='ar'?"تحليل ما قبل الإطلاق":"Pre-Launch Analysis"}</div>
             <div style={{background:"#d97706",color:"#fff",borderRadius:20,padding:"3px 12px",fontSize:10,fontWeight:700}}>⏳ {lang==='ar'?"قيد التحضير":"Pending"}</div>
           </button>
-          {/* كرت تسويات القانوني */}
-          <button onClick={()=>setProjectChoice('legal')} style={{
+          {/* كرت العرض التقديمي لعملائنا */}
+          <button onClick={()=>setProjectChoice('clientpres')} style={{
             background:"#fff",backdropFilter:"blur(12px)",
-            border:"2px solid rgba(22,163,74,0.5)",borderRadius:18,
+            border:"2px solid rgba(249,115,22,0.6)",borderRadius:18,
             padding:"24px 32px",cursor:"pointer",width:240,
             display:"flex",flexDirection:"column",alignItems:"center",gap:10,
             boxShadow:"0 4px 20px rgba(0,0,0,0.2)",transition:"all 0.2s"}}
-            onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow="0 8px 30px rgba(0,0,0,0.3)"}}
+            onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow="0 8px 30px rgba(249,115,22,0.35)"}}
             onMouseLeave={e=>{e.currentTarget.style.transform="translateY(0)";e.currentTarget.style.boxShadow="0 4px 20px rgba(0,0,0,0.2)"}}>
-            <div style={{fontSize:40}}>⚖️</div>
-            <div style={{fontSize:17,fontWeight:900,color:"#1e3a5f"}}>{lang==='ar'?"خصومات القانونية":"Legal Discounts"}</div>
-            <div style={{fontSize:10,color:"#374151"}}>{lang==='ar'?"Legal - DR. Sarhaan":"Legal - DR. Sarhaan"}</div>
-            <div style={{background:"#16a34a",color:"#fff",borderRadius:20,padding:"3px 12px",fontSize:10,fontWeight:700}}>✅ {lang==='ar'?"نشط":"Active"}</div>
+            <img src={LOGO} alt="ONEIC" style={{width:80,height:80,objectFit:"contain"}}/>
+            <div style={{fontSize:16,fontWeight:900,color:"#1e3a5f",textAlign:"center"}}>{lang==='ar'?"العرض التقديمي لعملائنا":"Client Presentation"}</div>
+            <div style={{fontSize:10,color:"#374151"}}>ONEIC — Debt Collection</div>
+            <div style={{background:"#f97316",color:"#fff",borderRadius:20,padding:"3px 12px",fontSize:10,fontWeight:700}}>▶ {lang==='ar'?"عرض":"View"}</div>
           </button>
 
-          {/* زر العرض التقديمي */}
+          {/* زر العرض التقديمي عمانتل */}
           <button onClick={()=>setProjectChoice('presentation')} style={{
             background:"#fff",backdropFilter:"blur(12px)",
             border:"2px solid rgba(139,92,246,0.5)",borderRadius:18,
             padding:"24px 32px",cursor:"pointer",width:240,
             display:"flex",flexDirection:"column",alignItems:"center",gap:10,
-            boxShadow:"0 4px 20px rgba(0,0,0,0.2)"}}
-            onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow="0 8px 30px rgba(0,0,0,0.3)"}}
+            boxShadow:"0 4px 20px rgba(0,0,0,0.2)",transition:"all 0.2s"}}
+            onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow="0 8px 30px rgba(139,92,246,0.35)"}}
             onMouseLeave={e=>{e.currentTarget.style.transform="translateY(0)";e.currentTarget.style.boxShadow="0 4px 20px rgba(0,0,0,0.2)"}}>
-            <div style={{display:"inline-flex",alignItems:"center",justifyContent:"center"}}><img src="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIyMjEuOTggMzc3LjQ3IDU1Ni4wNSAyNDUuMDgiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICMyODNkOTA7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2UyNzczOTsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjQ1LjA4LDU3Mi44MWMuMDYsMTUuOTQsMTIuNTYsMjkuMzUsMjguMzQsMjkuMjksMTUuNzgtLjA2LDI4LjE4LTEzLjU1LDI4LjEzLTI5LjQ5LS4wNi0xNi4yOC0xMi41Ni0yOS4zNS0yOC4zNC0yOS4yOS0xNS43OC4wNi0yOC4xOSwxMy4yMi0yOC4xMywyOS40OU0zMjQuNjMsNTcyLjUzYy4xLDI3LjQtMjIuNTcsNDkuOS01MS4xNCw1MC0yOC41Ni4xLTUxLjQtMjIuMjQtNTEuNDktNDkuNjQtLjEtMjcuNTcsMjIuNTctNDkuOSw1MS4xNC01MCwyOC41Ni0uMSw1MS4zOSwyMi4wNyw1MS40OSw0OS42NCIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTM5Ni44OSw1ODMuODRsLjEzLDM2LjM5LTIyLjI1LjA4LS4xNC00MC42OWMtLjAxLTMuNjUtMS4wNC0xMS4xMi05LjAxLTExLjA5LTkuMy4wMy05LjkzLDEwLjUtOS45MSwxNC4xNWwuMTMsMzcuNy0yMi40Mi4wOC0uMjUtNzAuNDEsMjIuNDItLjA4LjAyLDYuMTRjNi4yOC03LjgzLDE2LjU4LTguMDMsMTcuNTctOC4wNCw5LjYzLS4wMywxNS4zLDQuOTMsMTguNjQsMTAuNTYsNi43Ny0xMC42NSwxOS4yMy0xMC43LDIwLjIyLTEwLjcsMjIuMjUtLjA4LDI2LjE0LDE5LjUxLDI2LjE3LDI3LjMxbC4xNiw0NC44NC0yMi4yNS4wOC0uMTQtNDAuNjhjLS4wMS0zLjY1LTEuMDQtMTEuMTItOS4wMS0xMS4xLTUuNTguMDItOC4wOSw0Ljg3LTkuMjEsOC43NS0uNjMsMi4xOC0uODcsNC40NC0uODYsNi43MSIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUwMi4yNSw1ODQuNjNjLS4wNC05LjYzLTcuNTMtMTYuNTgtMTcuMTYtMTYuNTUtOS4zLjAzLTE2Ljc1LDcuMDQtMTYuNzEsMTYuNjcuMDMsOS42Myw3LjUzLDE2LjU4LDE2LjgzLDE2LjU1LDkuNjMtLjA0LDE3LjA4LTcuMDMsMTcuMDUtMTYuNjdNNTAyLjEyLDU0OS40MmwyMi40Mi0uMDguMjUsNzAuNDEtMjIuNDIuMDgtLjAyLTYuMTRjLTUuNDYsNi4xNi0xMi45Myw4LjAyLTIwLjczLDguMDUtMTkuNzYuMDctMzUuNi0xNi40OC0zNS42Ny0zNi45LS4wNy0yMC40MywxNS42NS0zNy4wOSwzNS40MS0zNy4xNiw3LjgxLS4wMywxNS4yOCwxLjc3LDIwLjc4LDcuOWwtLjAyLTYuMTRaIi8+CiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNTgyLjE0LDU4MC41Yy0uMDEtMy42NS0uMDUtMTIuNzktMTEuMDEtMTIuNzUtOS45Ny4wNC0xMi4yNSwxMC41MS0xMi4yNCwxNC4xNmwuMTMsMzcuNy0yMi40Mi4wOC0uMjUtNzAuNDEsMjIuNDItLjA4LjAyLDYuMTVjNi4yOC03LjgzLDE3LjkxLTguMDQsMTguOS04LjA0LDI1LjQxLS4wOSwyNi42NiwyNi4xNCwyNi42NywyNy4zMWwuMTYsNDQuODQtMjIuMjUuMDgtLjE0LTM5LjAzWiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTYxMi4wMyw1NDguODloNTEuODFsLjA3LDIwLjM0LTE2Ljc3LjA2LjA4LDIyLjA5cy0uMTMsOS4zLDkuNjcsOS4yNmg2Ljk3bC4wNywxOC42M3MtNy40Ny0uMDItMTMuNzgsMGMtMy42NS4wMS0yNS4wNy4wOS0yNS4xNy0yNy42NGwtLjA4LTIyLjI1LTEyLjc5LjA1LS4wNy0yMC41MloiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik03MDcuNDMsNTY3LjIyYy02LjQ4LjAyLTExLjk1LDMuMDMtMTQuMjUsMTAuMzVsMjguNC0uMWMtMi4xOC03LjMtNy42Ny0xMC4yNy0xNC4xNS0xMC4yNU03NDMuMjMsNTkyLjVsLTQ5LjE1LjE4YzIuNjcsNC44LDcuNjcsNy43NywxMy40OCw3Ljc1LDAsMCw5LjQ3LS4wMywxNi45Mi00LjU1bDE0LjMzLDE0LjlzLTEyLjkyLDEwLjAxLTMwLjg1LDEwLjA3Yy0yMS4yNi4wOC0zOC40Mi0xNi40Ny0zOC41LTM2LjktLjA3LTIwLjQyLDE2Ljk3LTM3LjA5LDM4LjIzLTM3LjE3LDE4LjQzLS4wNywzNS40MiwxMy4zMywzNS41LDM3LjU3bC4wMyw4LjE0WiIvPgogIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iNzU1LjU3IiB5PSI1MTkuMzQiIHdpZHRoPSIyMi4yNSIgaGVpZ2h0PSI5OS40OCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIuMDMgMi43NCkgcm90YXRlKC0uMikiLz4KICA8cmVjdCBjbGFzcz0iY2xzLTIiIHg9IjYyNC44NiIgeT0iNTE3LjIyIiB3aWR0aD0iMjYuMjMiIGhlaWdodD0iMjYuMjMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xODguMTQgNjA2LjQ1KSByb3RhdGUoLTQ1KSIvPgogIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iNDUwLjE2IiB5PSIzODkuMTIiIHdpZHRoPSIyMC4zMyIgaGVpZ2h0PSIyMC4zMyIvPgogIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iNDIyLjgiIHk9IjM4OS4xMiIgd2lkdGg9IjIwLjMzIiBoZWlnaHQ9IjIwLjMzIi8+CiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNDk0LjI2LDQxNS40NmwtLjA3LDI3LjVzLjEyLDkuNTUtOC44OSw5LjUxaC0xNC43M3YyMy42NWgyMi4yMXYtLjAyYzUuNDYtLjE5LDIxLjgtMi40NSwyMS44OC0yOC4zNWwuMDctMzIuMjloLTIwLjQ3WiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQ2MS42Myw0MTUuNDZ2LjAyaC0xMS42MWwtLjA3LDI3LjVzLjEyLDkuNTQtOC44OSw5LjUxaC01LjI2di0uMDJoLTExNC45MWMtMy41NSwwLTYuMjMtLjMxLTguMDQtLjkzLTEuODItLjYyLTMuMDYtMS43NS0zLjcyLTMuMzktLjU5LTEuNDUtLjktMy40LS45Ny01Ljc5di02NC44OGgtMjAuNDZ2NjMuOTZoLS4wM2MwLC40NC4wMi44Ni4wMywxLjI5djIwLjE4YzAsMTEuNC05LjI0LDIwLjY0LTIwLjY0LDIwLjY0cy0yMC42NC05LjI0LTIwLjY0LTIwLjY0di0yNy4xNmgtMjAuNDZ2MjcuMTZjMCwyMi43LDE4LjQsNDEuMTEsNDEuMTEsNDEuMTEsMTguOTEsMCwzNC43OS0xMi43OSwzOS41OS0zMC4xNyw0LjExLDEuNTIsOC44NiwyLjI4LDE0LjI1LDIuMjhoLjc3di4wMmgxMTQuMTRjMi4yMywwLDEuMzYsMCw1LjY4LDAsMjkuMDgsMCwyOS4wOC0xOS44OCwyOS4wOC0xOS44OGwtLjA3LTQwLjgxaC04Ljg2WiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTY1My43LDQ0OS4yN2MwLDIuNTUtLjQsNC45NS0xLjIxLDcuMTktLjgxLDIuMjUtMS45Nyw0LjIyLTMuNSw1LjkyLTEuNTMsMS43LTMuMzcsMy4wNC01LjU0LDQuMDEtMi4xNi45OC00LjY1LDEuNDctNy40NSwxLjQ3cy01LjE2LS41MS03LjMyLTEuNTNjLTIuMTYtMS4wMi00LjA1LTIuNC01LjY3LTQuMTQtMS42MS0xLjc0LTIuODUtMy43My0zLjY5LTUuOTgtLjg1LTIuMjUtMS4yNy00LjY1LTEuMjctNy4xOXYtLjI1YzAtMi41NS40LTQuOTQsMS4yMS03LjE5LjgxLTIuMjUsMS45Ny00LjIyLDMuNS01LjkyLDEuNTMtMS43LDMuMzctMy4wMyw1LjU0LTQuMDEsMi4xNi0uOTcsNC42NS0xLjQ2LDcuNDUtMS40NiwyLjYzLDAsNS4wNS41MSw3LjI2LDEuNTMsMi4yMSwxLjAyLDQuMTIsMi40LDUuNzMsNC4xNCwxLjYxLDEuNzQsMi44NCwzLjc0LDMuNjksNS45OC44NSwyLjI1LDEuMjcsNC42NSwxLjI3LDcuMTl2LjI2Wk03NDMuOTgsNDIxLjU0aDM0LjAydi0yMi45NWgtMzQuMDJjLTIxLjIyLDAtMzguNDEsMTcuMi0zOC40MSwzOC40MSwwLDUuNSwxLjE4LDEwLjczLDMuMjYsMTUuNDZoLTE5LjQ1Yy0zLjE5LDAtNS42OS0uMjctNy41MS0uOC0xLjgyLS41My0zLjA4LTEuNDgtMy43OS0yLjg2LS43MS0xLjM3LTEuMjUtMi44OC0xLjQzLTUuMzZsLS4xMi0uNDljLS40OC0zLjM0LTEuMzQtNi41Ni0yLjY3LTkuNjEtMi4wOC00Ljc3LTQuOTQtOC45My04LjU4LTEyLjQ4LTMuNjQtMy41NC03Ljk3LTYuMzMtMTIuOTgtOC4zNy01LjAxLTIuMDMtMTAuNDUtMy4wNS0xNi4zMS0zLjA1cy0xMS40NCwxLjA0LTE2LjQ1LDMuMTJjLTUuMDEsMi4wOC05LjM2LDQuOTItMTMuMDUsOC41MS0zLjY5LDMuNTktNi41Nyw3Ljc4LTguNjUsMTIuNTUtMS41MiwzLjQ5LTIuNDcsNy4xOC0yLjg4LDExLjA1bC0uMDIuMWMwLC4wNSwwLC4wOS0uMDEuMTQsMCwuMDUsMCwuMS0uMDEuMTYtLjE3LDIuMTgtLjM4LDIuNDItMS4wNSwzLjc0LS43MSwxLjM3LTEuOTcsMi4zMy0zLjc5LDIuODYtMS44MS41My00LjMyLjgtNy41MS44aC0yMi4xOGMtOS4wMS4wNC04Ljg5LTkuNTEtOC44OS05LjUxbC0uMDctMjIuNjZoMHMwLTQyLjgyLDAtNDIuODJoLTIwLjQ2djcwLjI3bC4wOC4wOWMuMTMsMjguMzcsMTkuOCwyOC4zLDIzLjE2LDI4LjI4LjUzLDAsMS4wNywwLDEuNjEsMGgwczIxLjg2LDAsMjEuODYsMGg0LjkyYy40MSwwLC44LS4wMiwxLjItLjAzLjAzLDAsLjA2LjAzLjA5LjAzdi0uMDNjNi4wOS0uMTcsMTEuMzYtMS40OSwxNS43OS00LjAyLjU4LS4zMywxLjE0LS42OCwxLjY4LTEuMDQsMS40OSwyLjIyLDMuMTgsNC4yNyw1LjEsNi4xNCwzLjY0LDMuNTUsNy45Niw2LjMzLDEyLjk4LDguMzcsNS4wMSwyLjAzLDEwLjQ0LDMuMDUsMTYuMzEsMy4wNXMxMS40NC0xLjA0LDE2LjQ1LTMuMTJjNS4wMS0yLjA4LDkuMzYtNC45MSwxMy4wNC04LjUxLDEuOTMtMS44OCwzLjYzLTMuOTMsNS4xMi02LjE0LjYzLjQ0LDEuMjkuODYsMS45NywxLjI1LDQuNzQsMi43LDEwLjQzLDQuMDUsMTcuMDgsNC4wNWg4OC42MnYtMjMuNjVoLTM0LjAyYy04LjU0LDAtMTUuNDYtNi45Mi0xNS40Ni0xNS40NnM2LjkyLTE1LjQ2LDE1LjQ2LTE1LjQ2Ii8+CiAgPHJlY3QgY2xhc3M9ImNscy0yIiB4PSI0ODkuODkiIHk9IjM4Mi45IiB3aWR0aD0iMjYuMjMiIGhlaWdodD0iMjYuMjMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMzIuNyA0NzEuNjcpIHJvdGF0ZSgtNDUpIi8+Cjwvc3ZnPg==" alt="Omantel" style={{height:34,objectFit:"contain"}}/></div>
-            <div style={{fontSize:17,fontWeight:900,color:"#1e3a5f"}}>{lang==='ar'?"العرض التقديمي":"Presentation"}</div>
-            <div style={{fontSize:10,color:"#374151"}}>{lang==='ar'?"ONEIC — Debt Collection":"ONEIC — Debt Collection"}</div>
+            <img src={LOGO} alt="ONEIC" style={{width:80,height:80,objectFit:"contain"}}/>
+            <div style={{fontSize:16,fontWeight:900,color:"#1e3a5f",textAlign:"center"}}>{lang==='ar'?"العرض التقديمي أونيك":"ONEIC Presentation"}</div>
+            <div style={{fontSize:10,color:"#374151"}}>ONEIC — Debt Collection</div>
             <div style={{background:"#7c3aed",color:"#fff",borderRadius:20,padding:"3px 12px",fontSize:10,fontWeight:700}}>▶ {lang==='ar'?"عرض":"View"}</div>
           </button>
         </div>
@@ -11766,6 +11766,60 @@ export default function Dashboard() {
           🌐 {lang==='ar'?"English":"عربي"}
         </button>
         <div style={{marginTop:16,fontSize:10,color:"rgba(255,255,255,0.3)"}}>ONEIC © 2026</div>
+      </div>
+      </LangContext.Provider>
+    );
+  }
+
+  // == شاشة العرض التقديمي لعملائنا (أونيك) ===================================
+  if (projectChoice==='clientpres') {
+    return (
+      <LangContext.Provider value={langCtx}>
+      <div style={{height:"100vh",display:"flex",flexDirection:"column",alignItems:"center",
+        justifyContent:"center",background:"linear-gradient(135deg,#1a0a00,#7c2d12)",
+        fontFamily:"Cairo,sans-serif",direction:"rtl"}}>
+        <div style={{background:"rgba(255,255,255,0.06)",backdropFilter:"blur(20px)",
+          borderRadius:24,padding:"40px 32px",textAlign:"center",
+          border:"1px solid rgba(249,115,22,0.4)",boxShadow:"0 24px 60px rgba(0,0,0,0.5)",
+          maxWidth:380,width:"90%"}}>
+          <img src={LOGO} alt="ONEIC" style={{height:70,objectFit:"contain",marginBottom:16}}/>
+          <div style={{fontSize:20,fontWeight:900,color:"#fff",marginBottom:4}}>
+            {lang==='ar'?"العرض التقديمي لعملائنا":"Client Presentation"}
+          </div>
+          <div style={{fontSize:11,color:"#fdba74",marginBottom:24}}>ONEIC — Debt Collection</div>
+          <input
+            type="password"
+            placeholder={lang==='ar'?"كلمة المرور":"Password"}
+            value={pwInput}
+            onChange={function(e){setPwInput(e.target.value);setPwError(false);}}
+            onKeyDown={function(e){if(e.key==='Enter'){
+              if(pwInput==='Welcome@93360229##'){window.open('https://oneicdebt-collection.netlify.app/','_blank');setProjectChoice(null);setPwInput('');setPwError(false);}
+              else setPwError(true);}}}
+            style={{width:"100%",padding:"12px 16px",borderRadius:12,
+              border:"1.5px solid "+(pwError?"#ef4444":"rgba(249,115,22,0.5)"),
+              background:"rgba(255,255,255,0.08)",color:"#fff",fontSize:14,fontWeight:600,
+              textAlign:"center",outline:"none",marginBottom:8,boxSizing:"border-box",fontFamily:"Cairo,sans-serif"}}
+            autoFocus
+          />
+          {pwError&&<div style={{fontSize:11,color:"#f87171",marginBottom:8}}>⚠️ {lang==='ar'?"كلمة المرور غير صحيحة":"Incorrect password"}</div>}
+          <button onClick={function(){
+            if(pwInput==='Welcome@93360229##'){
+              window.open('https://oneicdebt-collection.netlify.app/','_blank');
+              setProjectChoice(null);setPwInput('');setPwError(false);
+            } else setPwError(true);
+          }} style={{
+            width:"100%",padding:"13px",background:"linear-gradient(135deg,#f97316,#ea580c)",
+            color:"#fff",border:"none",borderRadius:12,fontSize:14,fontWeight:800,
+            cursor:"pointer",marginBottom:14,fontFamily:"Cairo,sans-serif",
+            boxShadow:"0 4px 16px rgba(249,115,22,0.4)"}}>
+            ▶ {lang==='ar'?"دخول":"Enter"}
+          </button>
+          <button onClick={function(){setProjectChoice(null);setPwInput('');setPwError(false);}} style={{
+            background:"transparent",color:"rgba(255,255,255,0.5)",border:"none",
+            fontSize:11,fontWeight:700,cursor:"pointer",fontFamily:"Cairo,sans-serif"}}>
+            ← {lang==='ar'?"رجوع":"Back"}
+          </button>
+        </div>
       </div>
       </LangContext.Provider>
     );
