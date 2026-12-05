@@ -10942,6 +10942,15 @@ export default function Dashboard() {
   const [uploadAuthInput, setUploadAuthInput] = useState('');
   const [uploadAuthError, setUploadAuthError] = useState(false);
   const [uploadAuthCallback, setUploadAuthCallback] = useState(null);
+  // -- Backup / Restore states --
+  const [showRestoreModal, setShowRestoreModal] = useState(false);
+  const [restorePwInput, setRestorePwInput] = useState('');
+  const [restorePwError, setRestorePwError] = useState(false);
+  const [restoring, setRestoring] = useState(false);
+  const [restoreSuccess, setRestoreSuccess] = useState(false);
+  const [hasBackup, setHasBackup] = useState(() => {
+    try { return !!localStorage.getItem('oneic_backup_data'); } catch(e){return false;}
+  });
   const [binId, setBinId]       = useState(() => { try { return localStorage.getItem('oneic_bin_id')||''; } catch(e){return '';} });
   const [apiKey, setApiKey]     = useState(() => { try { return localStorage.getItem('oneic_api_key')||''; } catch(e){return '';} });
   const [history, setHistory]   = useState(() => {
@@ -11197,6 +11206,41 @@ export default function Dashboard() {
     } else {
       setUploadAuthError(true);
       setUploadAuthInput('');
+    }
+  };
+
+  const RESTORE_PW = 'Sulaiman1992';
+  const confirmRestore = async () => {
+    if (restorePwInput !== RESTORE_PW) {
+      setRestorePwError(true);
+      setRestorePwInput('');
+      return;
+    }
+    setRestorePwError(false);
+    setRestoring(true);
+    try {
+      const backupRaw = localStorage.getItem('oneic_backup_data');
+      if (!backupRaw) throw new Error('لا توجد نسخة احتياطية');
+      const backupData = JSON.parse(backupRaw);
+      // استعادة لـ Firebase
+      await fetch('https://oneic-dashboard-default-rtdb.firebaseio.com/main.json', {
+        method: 'PUT',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(backupData)
+      });
+      // استعادة محلياً
+      localStorage.setItem('oneic_dashboard_data', backupRaw);
+      setData(backupData);
+      setRestoreSuccess(true);
+      setTimeout(() => {
+        setShowRestoreModal(false);
+        setRestoreSuccess(false);
+        setRestorePwInput('');
+      }, 2500);
+    } catch(e) {
+      alert('فشل الاستعادة: ' + e.message);
+    } finally {
+      setRestoring(false);
     }
   };
 
@@ -11533,6 +11577,16 @@ export default function Dashboard() {
       complaintsPaidState: complaintsPaidState||{},
       complaintsAdjState: complaintsAdjState||{}
     };
+
+    // -- حفظ نسخة احتياطية قبل الرفع -----------------------------------
+    try {
+      const currentRaw = localStorage.getItem('oneic_dashboard_data');
+      if (currentRaw) {
+        localStorage.setItem('oneic_backup_data', currentRaw);
+        localStorage.setItem('oneic_backup_date', new Date().toISOString());
+        setHasBackup(true);
+      }
+    } catch(e) {}
 
     // -- رفع لـ JSONbin + localStorage -----------------------------------
     setUploading(true);
@@ -13685,6 +13739,77 @@ export default function Dashboard() {
         </div>
       )}
 
+
+      {/* ── نافذة استعادة النسخة الاحتياطية ── */}
+      {showRestoreModal && (
+        <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.75)",display:"flex",
+          alignItems:"center",justifyContent:"center",zIndex:9999,padding:16,direction:"rtl"}}>
+          <div style={{background:"#fff",borderRadius:20,width:"100%",maxWidth:380,
+            padding:"32px 28px",boxShadow:"0 20px 60px rgba(0,0,0,0.4)",textAlign:"center"}}>
+            {restoreSuccess ? (
+              <>
+                <div style={{fontSize:52,marginBottom:12}}>✅</div>
+                <div style={{fontSize:18,fontWeight:900,color:"#16a34a"}}>تمت الاستعادة بنجاح!</div>
+                <div style={{fontSize:13,color:"#888",marginTop:8}}>تم رجوع البيانات للنسخة السابقة</div>
+              </>
+            ) : (
+              <>
+                <div style={{fontSize:40,marginBottom:12}}>↩️</div>
+                <div style={{fontSize:18,fontWeight:900,color:"#1e3a5f",marginBottom:6}}>استعادة النسخة السابقة</div>
+                <div style={{fontSize:13,color:"#888",marginBottom:8}}>
+                  سيتم استرجاع البيانات التي كانت قبل آخر رفع
+                </div>
+                {(() => {
+                  try {
+                    const d = localStorage.getItem('oneic_backup_date');
+                    if (d) return <div style={{background:"#fef9c3",borderRadius:8,padding:"6px 12px",fontSize:12,color:"#92400e",marginBottom:16}}>
+                      📅 تاريخ النسخة الاحتياطية: {new Date(d).toLocaleString('ar-OM')}
+                    </div>;
+                  } catch(e){}
+                  return null;
+                })()}
+                <input
+                  type="password"
+                  value={restorePwInput}
+                  autoFocus
+                  onChange={e => { setRestorePwInput(e.target.value); setRestorePwError(false); }}
+                  onKeyDown={e => e.key === 'Enter' && confirmRestore()}
+                  placeholder="كلمة المرور..."
+                  style={{
+                    width:"100%", padding:"12px 16px",
+                    border: restorePwError ? "2px solid #ef4444" : "2px solid #e5e7eb",
+                    borderRadius:12, fontSize:15, fontFamily:"'Cairo',sans-serif",
+                    outline:"none", boxSizing:"border-box",
+                    background: restorePwError ? "#fef2f2" : "#f9fafb",
+                    textAlign:"right", direction:"rtl", marginBottom:8
+                  }}
+                />
+                {restorePwError && (
+                  <div style={{color:"#ef4444",fontSize:12,fontWeight:700,marginBottom:12}}>
+                    ❌ كلمة المرور غير صحيحة
+                  </div>
+                )}
+                <div style={{display:"flex",gap:10,marginTop:8}}>
+                  <button onClick={() => { setShowRestoreModal(false); setRestorePwInput(''); setRestorePwError(false); }}
+                    style={{flex:1,padding:"11px",background:"#f5f5f5",color:"#555",
+                      border:"none",borderRadius:12,fontSize:14,fontWeight:800,cursor:"pointer",
+                      fontFamily:"'Cairo',sans-serif"}}>
+                    إلغاء
+                  </button>
+                  <button onClick={confirmRestore} disabled={restoring}
+                    style={{flex:2,padding:"11px",
+                      background: restoring ? "#9ca3af" : "linear-gradient(120deg,#b91c1c,#dc2626)",
+                      color:"#fff",border:"none",borderRadius:12,fontSize:14,
+                      fontWeight:900,cursor: restoring?"not-allowed":"pointer",fontFamily:"'Cairo',sans-serif"}}>
+                    {restoring ? "⏳ جاري الاستعادة..." : "↩️ استعادة الآن"}
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* ── نافذة إعدادات المزامنة ── */}
       {showSettings && (
         <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.6)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:9998,padding:16,direction:"rtl"}}>
@@ -14002,7 +14127,21 @@ export default function Dashboard() {
           </div>
         </div>
         <div style={{ display:"flex", alignItems:"center", gap: isMobile?10:20 }}>
-          <UploadBtn onFile={handleFile} onAuth={requireUploadAuth} uploading={uploading} success={success} error={error} small={isMobile} />
+          <div style={{display:"flex",flexDirection:"column",gap:6,alignItems:"center"}}>
+            <UploadBtn onFile={handleFile} onAuth={requireUploadAuth} uploading={uploading} success={success} error={error} small={isMobile} />
+            {hasBackup && (
+              <button onClick={() => { setRestorePwInput(''); setRestorePwError(false); setShowRestoreModal(true); }}
+                style={{
+                  background:"linear-gradient(120deg,#7f1d1d,#b91c1c)",
+                  color:"#fff", border:"none", borderRadius:10,
+                  padding:"5px 12px", fontSize:11, fontWeight:800,
+                  cursor:"pointer", fontFamily:"'Cairo',sans-serif",
+                  display:"flex", alignItems:"center", gap:5, whiteSpace:"nowrap"
+                }}>
+                ↩️ {ar?"استعادة السابق":"Restore Previous"}
+              </button>
+            )}
+          </div>
 
           {/* ── كل الأزرار في grid ── */}
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:5,alignItems:"stretch"}}>
